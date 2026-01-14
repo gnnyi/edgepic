@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+/* Apple-style CSS Variables */
+@theme {
+  /* Custom Color Palette */
+  --color-gray-50: #fafafa;
+  --color-gray-100: #f5f5f5;
+  --color-gray-200: #e5e5e5;
+  --color-gray-300: #d4d4d4;
+  --color-gray-400: #a3a3a3;
+  --color-gray-500: #737373;
+  --color-gray-600: #525252;
+  --color-gray-900: #171717;
+  
+  /* Custom Font Family */
+  --font-family-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif;
+  
+  /* Custom Easing Functions */
+  --ease-apple: cubic-bezier(0.4, 0.0, 0.2, 1);
+  --ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  --ease-expo: cubic-bezier(0.19, 1, 0.22, 1);
+  
+  /* Custom Duration */
+  --duration-400: 400ms;
+  --duration-600: 600ms;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  /* Apple 风格：纯白背景 + 极微妙的渐变 */
+  background: #ffffff;
+  background-image: 
+    radial-gradient(at 20% 10%, rgba(0, 0, 0, 0.015) 0px, transparent 50%),
+    radial-gradient(at 80% 90%, rgba(0, 0, 0, 0.015) 0px, transparent 50%);
+  color: var(--color-gray-900);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  letter-spacing: -0.011em; /* Apple 特有的字间距 */
+}
+
+/* Scrollbar - 更精致的滚动条 */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.08);
+  border-radius: 5px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.15);
+  background-clip: padding-box;
+}
+
+/* Range Input - Apple 风格滑块 */
+input[type=range] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  width: 100%;
+}
+
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 24px;
+  width: 24px;
+  border-radius: 50%;
+  background: white;
+  border: 2px solid var(--color-gray-200);
+  cursor: pointer;
+  margin-top: -10px;
+  box-shadow: 
+    0 2px 8px rgba(0, 0, 0, 0.08),
+    0 1px 2px rgba(0, 0, 0, 0.04);
+  transition: all 0.2s var(--ease-apple);
+}
+
+input[type=range]::-webkit-slider-thumb:hover {
+  border-color: var(--color-gray-900);
+  box-shadow: 
+    0 4px 12px rgba(0, 0, 0, 0.12),
+    0 2px 4px rgba(0, 0, 0, 0.08);
+  transform: scale(1.15);
+}
+
+input[type=range]::-webkit-slider-thumb:active {
+  transform: scale(1.05);
+  box-shadow: 
+    0 2px 6px rgba(0, 0, 0, 0.15),
+    0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+input[type=range]::-webkit-slider-runnable-track {
+  width: 100%;
+  height: 4px;
+  cursor: pointer;
+  background: var(--color-gray-200);
+  border-radius: 2px;
+}
+
+input[type=range]:focus {
+  outline: none;
+}
+
+input[type=range]:focus::-webkit-slider-thumb {
+  border-color: var(--color-gray-400);
+}
+
+/* Selection - Apple 风格选中效果 */
+::selection {
+  background: var(--color-gray-900);
+  color: white;
+}
+
+::-moz-selection {
+  background: var(--color-gray-900);
+  color: white;
+}
