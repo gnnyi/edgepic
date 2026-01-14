@@ -1,7 +1,9 @@
 {
   "$schema": "https://esa-pages.oss-cn-hangzhou.aliyuncs.com/config/esa.schema.json",
-  "build": {
-    "command": "npm run build",
-    "assetsDir": "dist"
+  "installCommand": "npm install",
+  "buildCommand": "npm run build",
+  "assets": {
+    "directory": "./dist",
+    "notFoundStrategy": "singlePageApplication"
   }
 }
